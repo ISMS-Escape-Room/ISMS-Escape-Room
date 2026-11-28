@@ -1,0 +1,344 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Кімната",
+  "type": "object",
+  "required": [
+    "id",
+    "order",
+    "title",
+    "clauses",
+    "intro",
+    "doorCode",
+    "documents",
+    "findings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^room-[0-9]+$"
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clauses": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "intro": {
+      "type": "string"
+    },
+    "doorCode": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{3,10}$"
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/document"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/finding"
+      }
+    }
+  },
+  "definitions": {
+    "document": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "meta",
+        "sections"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "policy",
+            "regulation",
+            "order",
+            "methodology",
+            "register",
+            "statement",
+            "plan",
+            "procedure",
+            "protocol",
+            "log"
+          ]
+        },
+        "meta": {
+          "type": "object",
+          "required": [
+            "number"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "number": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "owner": {
+              "type": "string"
+            },
+            "approvedBy": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "metaFindings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "number": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "owner": {
+              "type": "string"
+            },
+            "approvedBy": {
+              "type": "string"
+            }
+          }
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/section"
+          }
+        },
+        "metaClean": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "number": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "owner": {
+              "type": "string"
+            },
+            "approvedBy": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": [
+        "id",
+        "fragments"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "layout": {
+          "enum": [
+            "prose",
+            "list",
+            "table"
+          ]
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fragments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/fragment"
+          }
+        }
+      }
+    },
+    "fragment": {
+      "type": "object",
+      "required": [
+        "id",
+        "findingId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cells": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "findingId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cleanText": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cleanCells": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "required": [
+            "cells"
+          ]
+        }
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "required": [
+        "id",
+        "topic",
+        "acceptedClauses",
+        "type",
+        "hints",
+        "explanation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "topic": {
+          "type": "string"
+        },
+        "acceptedClauses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "type": {
+          "enum": [
+            "major",
+            "minor",
+            "ofi"
+          ]
+        },
+        "hints": {
+          "type": "object",
+          "required": [
+            "where",
+            "section"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "where": {
+              "type": "string",
+              "minLength": 1
+            },
+            "section": {
+              "type": "string"
+            }
+          }
+        },
+        "explanation": {
+          "type": "object",
+          "required": [
+            "issue",
+            "requirement",
+            "typeReason",
+            "correctiveAction"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "issue": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "typeReason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "correctiveAction": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
