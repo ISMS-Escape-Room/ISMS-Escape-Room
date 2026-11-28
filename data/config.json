@@ -1,0 +1,54 @@
+{
+  "contentVersion": "1.2.0",
+  "company": "АТ «Банк Стожари»",
+  "companyShort": "Банк Стожари",
+  "scoring": {
+    "base": 10,
+    "wrongAttemptPenalty": 3,
+    "sectionHintPenalty": 3,
+    "whereHintCost": 2,
+    "falseFindingPenalty": 3,
+    "cleanFragmentHintPenalty": 3,
+    "maxAttempts": 3
+  },
+  "weights": {
+    "completeness": 0.4,
+    "classification": 0.3,
+    "precision": 0.2,
+    "independence": 0.1
+  },
+  "heatmap": {
+    "green": 80,
+    "yellow": 50
+  },
+  "verdict": {
+    "independent": 85,
+    "supervised": 65
+  },
+  "gamification": {
+    "ranks": [
+      { "min": 0, "title": "Стажер" },
+      { "min": 0.2, "title": "Молодший аудитор" },
+      { "min": 0.45, "title": "Аудитор" },
+      { "min": 0.7, "title": "Старший аудитор" },
+      { "min": 0.9, "title": "Провідний аудитор" }
+    ],
+    "stars": [0.6, 0.9],
+    "fastRoomSeconds": 300
+  },
+  "whereHintSeconds": 5,
+  "rationaleMaxLength": 300,
+  "sections": [
+    { "id": "4", "title": "Контекст організації" },
+    { "id": "5", "title": "Лідерство" },
+    { "id": "6", "title": "Планування" },
+    { "id": "7", "title": "Підтримка" },
+    { "id": "8", "title": "Функціонування" },
+    { "id": "9", "title": "Оцінювання результативності" },
+    { "id": "10", "title": "Поліпшення" },
+    { "id": "A.5", "title": "Організаційні заходи" },
+    { "id": "A.6", "title": "Заходи щодо персоналу" },
+    { "id": "A.7", "title": "Фізичні заходи" },
+    { "id": "A.8", "title": "Технологічні заходи" }
+  ]
+}
