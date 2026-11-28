@@ -1,0 +1,78 @@
+replicaCount: 2
+revisionHistoryLimit: 5
+
+image:
+  repository: isms-escape-room
+  # Порожньо — береться appVersion з Chart.yaml
+  tag: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 101
+  runAsGroup: 101
+  fsGroup: 101
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+service:
+  type: ClusterIP
+  port: 80
+  nodePort: null
+  annotations: {}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: isms-escape-room.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  #  - secretName: isms-escape-room-tls
+  #    hosts:
+  #      - isms-escape-room.local
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    memory: 128Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+networkPolicy:
+  enabled: false
+  # Звідки дозволено вхідний трафік (NetworkPolicyPeer); порожньо — звідусіль
+  from: []
+
+topologySpread:
+  enabled: true
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

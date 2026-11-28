@@ -1,0 +1,25 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "isms-escape-room.fullname" . }}
+  labels:
+    {{- include "isms-escape-room.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "isms-escape-room.selectorLabels" . | nindent 6 }}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - ports:
+        - port: http
+          protocol: TCP
+      {{- with .Values.networkPolicy.from }}
+      from:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+  # Статиці вихідний трафік не потрібен
+  egress: []
+{{- end }}

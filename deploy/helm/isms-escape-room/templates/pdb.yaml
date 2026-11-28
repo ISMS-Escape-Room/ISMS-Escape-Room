@@ -1,0 +1,13 @@
+{{- if .Values.podDisruptionBudget.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "isms-escape-room.fullname" . }}
+  labels:
+    {{- include "isms-escape-room.labels" . | nindent 4 }}
+spec:
+  minAvailable: {{ .Values.podDisruptionBudget.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "isms-escape-room.selectorLabels" . | nindent 6 }}
+{{- end }}
