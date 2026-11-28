@@ -1,0 +1,87 @@
+/* Друк звіту / збереження в PDF (FR 5.6) */
+
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  .appbar,
+  .dlg {
+    display: none !important;
+  }
+
+  .report {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .report__title {
+    font-size: 20pt;
+  }
+  .rsec {
+    padding-top: 14pt;
+  }
+  .rsec__title {
+    break-after: avoid;
+  }
+  .level,
+  .verdict,
+  .heatmap,
+  .stats-grid,
+  .legend {
+    break-inside: avoid;
+  }
+  .level {
+    grid-template-columns: 220px 1fr;
+  }
+  .stats-grid {
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .report__meta {
+    grid-template-columns: repeat(5, auto);
+  }
+
+  .review__row,
+  .review__comment {
+    break-inside: avoid;
+  }
+  .review__row td:first-child {
+    width: 44%;
+  }
+  .heat[data-tip]::after {
+    display: none !important;
+  }
+  .table thead {
+    display: table-header-group;
+  }
+}
+
+@media print {
+  .toasts {
+    display: none !important;
+  }
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .confetti,
+  .levelup,
+  .intro {
+    display: none !important;
+  }
+}
