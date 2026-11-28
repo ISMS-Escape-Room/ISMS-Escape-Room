@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: isms-escape-room
+  labels:
+    app.kubernetes.io/name: isms-escape-room
+    app.kubernetes.io/component: web
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: isms-escape-room
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
